@@ -21,7 +21,6 @@ const Sidebar = () => {
   return (
     <aside className="hidden w-60 border-r border-slate-200 bg-white/80 px-4 py-6 md:block">
       <div className="mb-8">
-        <p className="text-xs uppercase tracking-wide text-slate-500">Console</p>
         <h1 className="text-xl font-semibold text-slate-900">
           Multi-user Commerce
         </h1>

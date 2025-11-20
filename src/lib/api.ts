@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ?? 'https://multi-user-e-commerce-platform.onrender.com'
+  import.meta.env.VITE_API_BASE_URL ?? 'https://multi-user-e-commerce-platform-fron.vercel.app/api/v1'
 
 export const AUTH_STORAGE_KEY = 'ecomm_auth_state'
 
@@ -31,14 +31,17 @@ api.interceptors.request.use((config) => {
           if (!config.headers) {
             config.headers = {} as any;
           }
-          if (typeof (config.headers as any).set === 'function') {
+          // Set the Authorization header correctly regardless of headers type
+          if (typeof config.headers.set === 'function') {
+            // Axios v1.x: AxiosHeaders instance
             config.headers.set('Authorization', `Bearer ${access}`)
           } else {
+            // Plain object
             (config.headers as Record<string, string>)['Authorization'] = `Bearer ${access}`
           }
         }
       } catch {
-        console.error('Error parsing stored auth state')
+        // ignore malformed cache
       }
     }
   }

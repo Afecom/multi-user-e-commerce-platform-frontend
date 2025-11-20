@@ -11,7 +11,7 @@ const registerSchema = z.object({
   last_name: z.string().min(1, 'Last name is required'),
   email: z.string().email(),
   password: z.string().min(6, 'Password must be at least 6 characters'),
-  role: z.enum(['customer', 'seller', 'admin']),
+  role: z.enum(['customer', 'seller']),
   store_name: z.string().optional(),
   description: z.string().optional()
 })
@@ -145,7 +145,7 @@ const RegisterPage = () => {
               onChange={handleChange}
               className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
             >
-              {(['customer', 'seller', 'admin'] as UserRole[]).map((role) => (
+              {(['customer', 'seller'] as UserRole[]).map((role) => (
                 <option key={role} value={role}>
                   {role}
                 </option>
