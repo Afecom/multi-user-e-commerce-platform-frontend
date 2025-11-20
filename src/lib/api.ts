@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ?? 'https://multi-user-e-commerce-platform-fron.vercel.app/api/v1'
+  import.meta.env.VITE_API_BASE_URL ?? 'https://multi-user-e-commerce-platform-fron.vercel.app'
 
 export const AUTH_STORAGE_KEY = 'ecomm_auth_state'
 
